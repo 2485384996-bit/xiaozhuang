@@ -1,37 +1,127 @@
 <!doctype html>
 <html lang="zh-CN">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="小庄工作台是一套围绕角色对话的个人软件项目。试着在合成示例里切换语气，看看同一个意思能怎样表达。">
-<title>小庄工作台 · 从一句话开始</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#183c35;font:16px/1.8 "Microsoft YaHei UI",system-ui,sans-serif}main,header,footer{width:min(1100px,89%);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}header{padding:26px 0;border-bottom:1px solid #c8d1c6}a{color:inherit;text-underline-offset:5px}b{font-size:18px}.logo{display:inline-block;width:23px;height:23px;border:6px solid #327566;border-radius:50% 50% 50% 2px;vertical-align:-4px;margin-right:9px;transform:rotate(-15deg)}.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw;padding:clamp(50px,8vw,105px) 0}h1,h2{font-family:"Songti SC",SimSun,serif;line-height:1.3;margin:.4em 0;font-weight:600}h1{font-size:clamp(38px,5vw,65px);letter-spacing:-.04em}h2{font-size:32px}p{margin:.6em 0;color:#45645d}.intro{max-width:28em}.eyebrow,small{font-size:13px;letter-spacing:.06em}small{color:#587167}.sample{background:#163f38;color:white;padding:clamp(20px,3vw,36px);border-radius:26px;box-shadow:0 24px 50px #164d391a}.sample small{color:#cbdfd5}.sample p{color:#dbeadf;font-size:14px}.question,.answer{max-width:88%;padding:14px 18px;margin:26px 0 20px;width:fit-content}.question{background:#335d53;margin-left:auto;border-radius:18px 18px 2px 18px}.answer{background:#faf7e9;color:#183c35;border-radius:18px 18px 18px 2px;font-size:20px;line-height:1.6}button{background:none;border:1px solid #90afa4;border-radius:30px;padding:9px 18px;font:inherit;font-size:14px;color:white;cursor:pointer;margin:6px 5px 0 0}button[aria-pressed=true]{background:#d6e8b7;color:#183c35;border-color:#d6e8b7}button:focus-visible{outline:3px solid #f6c782;outline-offset:3px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 44px;margin:30px 0 65px}article{border-top:1px solid #b9c8ba;padding-top:18px}h3{margin:6px 0 0;font-size:21px}article p{font-size:15px}footer{padding:26px 0 38px;border-top:1px solid #b9c8ba;font-size:14px;color:#4a665b}@media(max-width:790px){.hero,.grid{grid-template-columns:1fr;gap:26px}.hero{padding:38px 0 60px}.grid{margin-bottom:40px}header{padding:18px 0}.sample{border-radius:19px}h1{font-size:42px}}
-</style>
-<header><b><span class="logo"></span>小庄工作台</b><a href="https://github.com/2485384996-bit/xiaozhuang-kit">查看源码与模型 ↗</a></header>
-<main>
-<section class="hero">
-<div><small>XIAOZHUANG &nbsp; / &nbsp; 对话工作台</small>
-<h1>同一个意思，<br>换种口气说。</h1>
-<p class="intro">小庄是一套为角色对话设计的工作台。把一次回复拆成能看懂、能修改的步骤，再用同一句话对照修改前后的效果。</p></div>
-<div class="sample"><div class="row"><strong>试试不同的语气</strong><small>虚构示例</small></div>
-<div class="question">第一盆薄荷终于发芽了！</div>
-<p>想传达的意思 · 陪对方高兴，问问发了几棵。</p>
-<div class="answer" aria-live="polite" id="line">真好。冒出几棵啦？</div>
-<div aria-label="语气选择" role="group"><button aria-pressed="true">轻声</button><button aria-pressed="false">雀跃</button><button aria-pressed="false">俏皮</button></div>
-<p>切换预写台词即可比较，无需输入，也不会调用模型。</p></div>
-</section>
-<section id="modules"><small>PROJECT NOTES &nbsp; / &nbsp; 01—06</small><h2>从编辑到陪伴</h2>
-<div class="grid">
-<article><small>01</small><h3>对话工作流</h3><p>聊天、群聊插话和工作可以分图编辑。沿着连接查看消息从哪里来，在哪一步转向。</p></article>
-<article><small>02</small><h3>本地语言模型</h3><p>4B 模型负责把想说的意思写成台词。资源不足时，可以交给已配置的备用模型。</p></article>
-<article><small>03</small><h3>提示词对照</h3><p>固定一条测试输入，改动一处提示词，比较两次回复的措辞和节奏。</p></article>
-<article><small>04</small><h3>记忆与经验</h3><p>把发生过的事和可复用的经验分开管理。需要回忆时再选取相关信息。</p></article>
-<article><small>05</small><h3>桌面陪伴</h3><p>桌宠可以跟随倾听、思考和工作状态。想自己控制时，随时暂停跟随。</p></article>
-<article><small>06</small><h3>多端协作</h3><p>桌面编辑，服务器独立工作。遇到双方都改过的内容，保留差异供核对。</p></article>
-</div></section><section style="border-top:1px solid #b9c8ba;padding:28px 0 38px"><h2>制作与致谢</h2><p>工作台的美术与壁纸功能融合自 <strong>庄方宜主题插件 dsh-zhuang-fangyi</strong>，感谢原插件贡献者。原插件代码采用 MIT 许可，第三方插画版权归各自权利人所有。</p><p>桌宠角色及美术素材版权归<strong>鹰角网络（Hypergryph）</strong>所有。庄方宜出自《明日方舟：终末地》。本项目为非官方同人作品。</p><a href="https://github.com/2485384996-bit/xiaozhuang-kit/blob/main/NOTICE.md">第三方组件与版权说明 ↗</a></section></main>
-<footer><span>个人项目 · 仅展示功能，不提供在线对话</span><a href="https://github.com/2485384996-bit/xiaozhuang">GitHub ↗</a></footer>
-<script>
-const lines=['真好。冒出几棵啦？','哇，真让你种出来了！有几棵？','这盆小懒虫总算醒了。几棵呀？']
-const buttons=document.querySelectorAll('button')
-buttons.forEach((b,i)=>b.onclick=()=>{document.getElementById('line').textContent=lines[i];buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))})
-</script></html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小庄工作台 · 自定义 AI 角色、对话与工作流</title>
+  <meta name="description" content="小庄是一款可以自定义角色的 AI 助手。她能记住聊过的事，在桌面和 QQ 上陪你聊天，也能帮你处理工作。">
+  <meta name="theme-color" content="#123f37">
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0; background: #f8faf7; color: #153b34;
+      font: 16px/1.7 system-ui, "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+    }
+    main, footer, .intro { width: min(1120px, 88%); margin-inline: auto }
+    h1,h2,p { margin: 0 }
+    svg { flex: none; fill: none; stroke: currentColor; stroke-linejoin: round; stroke-linecap: round; stroke-width: 1.75 }
+    a { color: inherit; text-underline-offset: .25em }
+    a:hover { color: #007360 }
+    a:focus-visible { outline: 3px solid #d49a31; outline-offset: 5px }
+    header { background: #123f37; color: #fff }
+    .intro { padding-block: clamp(38px, 4.7vw, 68px); display: flex; align-items: center; justify-content: space-between; gap: 32px }
+    h1 { font-size: clamp(36px, 4.3vw, 56px); line-height: 1.25; display: flex; align-items: center; gap: .32em; letter-spacing: .015em }
+    h1 svg { width: 1em; height: 1em; color: #a4e5c2 }
+    .intro p { max-width: 34em; margin-top: 17px; font-size: clamp(16px, 1.45vw, 19px); line-height: 1.8; color: #deeee7; text-wrap: pretty }
+    .source { display: inline-flex; gap: 14px; align-items: center; text-decoration: none; flex: none;
+      padding: 12px 20px; border-radius: 9px; font-weight: 650; background: #c5f1d6; color: #103e34 }
+    .source:hover { background: #e4f9e9; color: #103e34 }
+    .features { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: 5%; padding-block: 14px 23px }
+    article { padding-block: 29px 30px }
+    article:nth-child(n+4) { border-top: 1px solid #dce5de }
+    h2 { font-size: 20px; line-height: 1.5; font-weight: 660; display:flex; align-items:center; gap: 11px }
+    h2 svg { color: #21816a; width: 23px; height: 23px }
+    main p { margin-top: 10px; color: #495e58; text-wrap: pretty }
+    .kit { padding: 25px 30px; background: #e9f2ea; border-radius: 14px }
+    .kit p { margin: 6px 0 0; font-size: 15px }
+    nav { margin-top: 13px; display: flex; gap: 7px 26px; flex-wrap: wrap; font-size: 15px; color: #165c4c; font-weight: 600 }
+    footer { padding-block: 26px 32px; font-size: 13px; color: #52675f; overflow-wrap: anywhere }
+    footer a { white-space: nowrap }
+    @media (max-width: 920px) {
+      .features { grid-template-columns: repeat(2,minmax(0,1fr)) }
+      article:nth-child(3) { border-top: 1px solid #dce5de }
+      article:last-child { grid-column: 1/-1 }
+    }
+    @media (max-width: 680px) {
+      .intro { flex-direction: column; align-items: start; gap: 21px; padding-block: 36px }
+      .intro p { margin-top: 13px }
+      .source { padding: 10px 16px; font-size: 15px }
+      .features { display: block; padding-block: 7px 12px }
+      article { padding-block: 21px }
+      article+article { border-top: 1px solid #dce5de }
+      h2 { font-size: 19px; gap: 9px }
+      main p { margin-top: 7px }
+      .kit { padding: 20px }
+      nav { gap: 9px 20px }
+      footer { font-size: 13px }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="intro">
+      <div>
+        <h1><svg aria-hidden="true" viewBox="0 0 46 46"><path d="M5 38V21a18 18 0 1 1 9 15.6L5 41Z" stroke-width="3.4"/><path d="M15 25c0-7 5-11 17-11 0 11-5 17-14 15l9-10Z" fill="currentColor" stroke="none"/></svg>小庄工作台</h1>
+        <p>小庄是一款可以自定义角色的 AI 助手。她能记住聊过的事，在桌面和 QQ 上陪你聊天，也能帮你处理工作。</p>
+      </div>
+      <a class="source" href="https://github.com/2485384996-bit/xiaozhuang-kit">获取源码与模型<svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+    </div>
+  </header>
+  <main>
+    <section class="features" aria-label="软件功能">
+      <article>
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M2.5 20v-1a6 6 0 0 1 6-6H11m3 7 1-4 5-5 3 3-5 5-4 1Z"/></svg>自定义角色</h2>
+        <p>从模板创建角色，设定性格、称呼和说话风格。主题配色和壁纸可以单独更换。</p>
+      </article>
+      <article>
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2" width="7" height="6" rx="1.5"/><rect x="2" y="16" width="7" height="6" rx="1.5"/><rect x="15" y="16" width="7" height="6" rx="1.5"/><path d="M12 8v4m-6.5 4v-4h13v4"/></svg>可视化工作流</h2>
+        <p>拖动节点，决定何时查记忆、用哪个模型回答。改完提示词，用同一句话对比前后效果。</p>
+      </article>
+      <article>
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2Zm0 0v15m5-17v7l2-1.5 2 1.5V4"/></svg>长期记忆</h2>
+        <p>把聊过的事与积累的经验分开保存，随时查看、更正或撤回。私聊记忆与群聊资料相互隔离。</p>
+      </article>
+      <article>
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 5 20 0M12 13v4"/></svg>聊天与工作</h2>
+        <p>让小庄在独立会话里处理任务。聊天不用停，随时可以问进度、看结果。</p>
+      </article>
+      <article>
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 11.5a9.5 8.5 0 0 1-9.5 8.5 11 11 0 0 1-4-.8L2.5 21l1.7-5a8.5 8.5 0 0 1-1.7-4.5 9.5 8.5 0 0 1 19 0Z"/><path d="M8 11.5h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.7"/></svg>QQ 私聊与群聊</h2>
+        <p>支持私聊、群内点名和主动接话。小庄还会收藏合适的表情包，偶尔用来回复。</p>
+      </article>
+      <article>
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4.5-8v12M12 3v18m4.5-14v10m4.5-7v4"/></svg>语音与桌宠</h2>
+        <p>点击消息就能听原文或通俗讲解。桌宠会跟随对话做动作，也会根据当时的情境回应触碰。</p>
+      </article>
+      <article>
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 8.5 6 3.5-6 3.5Z"/></svg>视频与插画推荐</h2>
+        <p>按兴趣挑选哔哩哔哩视频和 Pixiv 插画，分享原链接。两类推荐可以分别暂停和恢复。</p>
+      </article>
+      <article>
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg>本地与云端模型</h2>
+        <p>普通聊天可接本地 35B 或小庄 4B。本地模型不可用时，自动切换到已配置的 DeepSeek。</p>
+      </article>
+      <article>
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.2M6 17.5h.2m4.8-11h7m-7 11h7"/></svg>桌面与服务器同步</h2>
+        <p>部署服务器后，电脑关机也能继续收发 QQ 消息。桌面联网后定时同步记忆和工作流。</p>
+      </article>
+    </section>
+    <section class="kit" aria-labelledby="kit">
+      <h2 id="kit">公开组件</h2>
+      <p>公开仓库提供工作流编辑器、4B 微调适配器、记忆框架、桌宠源码和服务器同步工具。公开包暂未包含语音、表情包学习和作品推荐。</p>
+      <nav aria-label="组件与使用说明">
+        <a href="https://github.com/2485384996-bit/xiaozhuang-kit#先在本地预览">本地预览</a>
+        <a href="https://github.com/2485384996-bit/xiaozhuang-kit/tree/main/workflow/examples">工作流示例</a>
+        <a href="https://github.com/2485384996-bit/xiaozhuang-kit/tree/main/model4b">4B 模型</a>
+        <a href="https://github.com/2485384996-bit/xiaozhuang-kit/tree/main/memory">记忆系统</a>
+        <a href="https://github.com/2485384996-bit/xiaozhuang-kit/tree/main/pet">互动桌宠</a>
+        <a href="https://github.com/2485384996-bit/xiaozhuang-kit/tree/main/sync">服务器同步</a>
+      </nav>
+    </section>
+  </main>
+  <footer>
+    <p>本项目为非官方同人作品。桌宠角色及相关美术素材版权归鹰角网络（Hypergryph）所有。</p>
+    <p>美术与壁纸功能融合自庄方宜主题插件 dsh-zhuang-fangyi，保留原作者署名和 MIT 许可。第三方插画版权归各自权利人所有。 <a href="https://github.com/2485384996-bit/xiaozhuang-kit/blob/main/NOTICE.md">版权与致谢</a></p>
+  </footer>
+</body>
+</html>
